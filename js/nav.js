@@ -10,7 +10,7 @@ const MODULES = [
   { name: "Module 1", page: "module-1.html" },
   { name: "Module 2", page: "module-2.html" },
   { name: "Module 3", page: "module-3.html" },
-  { name: "Module 4", page: "module-coming-soon.html" },
+  { name: "Module 4", page: "module-4.html" },
   { name: "Module 5", page: "module-coming-soon.html" },
   { name: "Module 6", page: "module-coming-soon.html" },
   { name: "Module 7", page: "module-coming-soon.html" },
