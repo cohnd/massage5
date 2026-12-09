@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&display=swap">
+  <link rel="stylesheet" href="css/canvas.css">
+  <title>Practice Quiz 1 - Plantar Fasciitis and Reflexology - XLMT 5983B: Massage 5 (Cohn Meta 22460 22495)</title>
+</head>
+<body>
+<div style="margin: 0px auto; max-width: 1100px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; border-radius: 4px; overflow: hidden; border: 1px solid #d1d1d1;">
+    <script src="js/nav.js" data-title="Practice Quiz 1"></script>
+    <div style="background-color: #f1f6f9; padding: 0 20px 20px; border-bottom: 1px solid #d1d1d1;">
+    <div style="padding: 40px; background-color: #ffffff; width: fit-content; max-width: 100%; margin: 0 auto; box-sizing: border-box; min-width: min(100%, 700px);">
+        <h3 style="color: #003865; border-bottom: 2px solid #003865; padding-bottom: 8px;"><span style="margin-right: 10px;">📍</span>Practice Quiz 1 - Plantar Fasciitis and Reflexology</h3>
+        <div id="intro"></div>
+        
+        <div id="quiz"></div>
+        <p><button id="check" type="button" style="background-color: #003865; color: #fff; padding: 12px 25px; border: 0; border-radius: 4px; font-size: 16px; cursor: pointer;">Check answers</button> <button id="reset" type="button" style="background-color: #555; color: #fff; padding: 12px 25px; border: 0; border-radius: 4px; font-size: 16px; cursor: pointer;">Start over</button></p>
+        <p id="score" style="font-size: 18px; font-weight: bold; color: #003865;" role="status"></p>
+    </div>
+    </div>
+</div>
+<script>const QUIZ_DATA = [{"type":"choice","id":"1700534","body":"\u003cdiv>Which of the following is NOT a common alternate name for plantar fasciitis?\u003c/div>","pts":1,"feedback":"","choices":[{"id":"c3024123-8125-49bb-a8df-ded202b9621c","text":"Jogger's Heel"},{"id":"3fbd4711-93f0-41b1-bba8-c7c0d59a32ba","text":"Tennis Heel"},{"id":"d14e28f0-271a-492f-a280-b7dae01cb629","text":"Policeman's Heel"},{"id":"afe7baa5-5ff1-49cd-9eaf-df73b8ac7a03","text":"Runner's Ankle"}],"correct":"afe7baa5-5ff1-49cd-9eaf-df73b8ac7a03","cfb":{}},{"type":"choice","id":"1700535","body":"\u003cdiv>Plantar fasciitis is the most common cause of what type of pain?\u003c/div>","pts":1,"feedback":"","choices":[{"id":"f46c355a-814e-4ac9-93be-be1175aed4c5","text":"Heel pain"},{"id":"cda074d0-38df-45b6-9bfd-3810340dc691","text":"Knee pain"},{"id":"f6448210-4922-4476-8076-596dbfa16f81","text":"Toe pain"},{"id":"d8a4351d-b1e6-4a06-85b6-07c1ea725f2e","text":"Arch cramping"}],"correct":"f46c355a-814e-4ac9-93be-be1175aed4c5","cfb":{}},{"type":"choice","id":"1700536","body":"\u003cdiv>Approximately how many Americans experience heel pain annually?\u003c/div>","pts":1,"feedback":"","choices":[{"id":"560caf57-e9c5-423c-983e-a9aab6b57987","text":"200,000"},{"id":"c77287b1-b814-4365-83d9-c277e3aa75c6","text":"2 million"},{"id":"74f48235-e312-41a0-af30-65454889c6ee","text":"20 million"},{"id":"862fd65a-f3d9-4c49-9d11-3b6613357a66","text":"500,000"}],"correct":"c77287b1-b814-4365-83d9-c277e3aa75c6","cfb":{}},{"type":"choice","id":"1700537","body":"\u003cdiv>About what percentage of plantar fasciitis cases completely resolve within a year?\u003c/div>","pts":1,"feedback":"","choices":[{"id":"09c7004f-c819-468c-83fe-d583d6951701","text":"25%"},{"id":"5dbaa27a-8e5b-4bab-9145-647fd8f520c5","text":"50%"},{"id":"4af2125d-cd72-48e1-8914-743ef85d0abc","text":"80%"},{"id":"51e29597-e035-4a64-a769-5bca1b73cfaa","text":"95%"}],"correct":"4af2125d-cd72-48e1-8914-743ef85d0abc","cfb":{}},{"type":"choice","id":"1700538","body":"\u003cdiv>The plantar fascia inserts into which bone at the heel?\u003c/div>","pts":1,"feedback":"","choices":[{"id":"6ea3c2dd-7b49-4d7d-94df-c64bcb5a8b11","text":"Talus"},{"id":"d20d629e-ede6-440e-8f5a-62236faff949","text":"Calcaneus"},{"id":"df171c98-a4f3-4203-a6a6-4dcc061f96d6","text":"Navicular"},{"id":"078605ec-436c-47da-8dc9-9a6192ce9a2d","text":"Cuboid"}],"correct":"d20d629e-ede6-440e-8f5a-62236faff949","cfb":{}},{"type":"choice","id":"1700539","body":"\u003cdiv>Which best describes the typical daily pattern of plantar fasciitis pain?\u003c/div>","pts":1,"feedback":"","choices":[{"id":"74ced851-c85f-413f-babe-0907ddec69c7","text":"Worse in the morning, easing for a while, then worsening as the day progresses"},{"id":"b42e1932-4adf-4bee-a939-15ba8f7665e6","text":"Constant and unchanging all day"},{"id":"49123a2d-d4e3-4ee1-b02e-f8224c26bac6","text":"Only occurs during exercise, never at rest"},{"id":"8bc505ce-13d6-4f95-913f-e8e7cc5eefc0","text":"Worse only at night, absent during the day"}],"correct":"74ced851-c85f-413f-babe-0907ddec69c7","cfb":{}},{"type":"choice","id":"1700540","body":"\u003cdiv>In reflexology, the body is stimulated toward health and wellbeing through the feet by working with:\u003c/div>","pts":1,"feedback":"","choices":[{"id":"e1ff30f3-6e0e-4bd8-a990-7948212c5693","text":"Deep tissue massage only"},{"id":"77c2b0d7-694a-41aa-b974-03621b04d17c","text":"Subtle energy reflexes"},{"id":"22e35123-38bf-41f8-9c61-af0198a6145c","text":"Stretching only"},{"id":"7c1c542c-e63a-4da0-b68f-9c97e088b714","text":"Hydrotherapy only"}],"correct":"77c2b0d7-694a-41aa-b974-03621b04d17c","cfb":{}},{"type":"choice","id":"1700541","body":"\u003cdiv>According to reflexology's scope of practice, a practitioner should NOT:\u003c/div>","pts":1,"feedback":"","choices":[{"id":"6a713c19-da20-4139-bc5e-c900ec51371c","text":"Promote relaxation"},{"id":"8d2c92ab-8cbf-405b-956f-002359ef604d","text":"Diagnose or prescribe"},{"id":"e37a61d5-0de3-46ae-83ad-edd367aa4478","text":"Use friction and effleurage"},{"id":"f4d32588-700a-46fb-b05a-f8873bc8dcb1","text":"Work on reflex points"}],"correct":"8d2c92ab-8cbf-405b-956f-002359ef604d","cfb":{}},{"type":"choice","id":"1700542","body":"\u003cdiv>Which muscle is described as the main muscle of the sole of the foot?\u003c/div>","pts":1,"feedback":"","choices":[{"id":"1597515f-d5c9-480b-b1c1-0928c2a2b652","text":"Abductor hallucis"},{"id":"21ddef86-7130-400b-b0cf-d3c0b5af2c63","text":"Abductor digiti minimi"},{"id":"fb8d266e-4425-4219-bb80-31fddc688f98","text":"Flexor digitorum brevis"},{"id":"43f03c32-e67e-4102-a704-8285162bd58f","text":"Gastrocnemius"}],"correct":"fb8d266e-4425-4219-bb80-31fddc688f98","cfb":{}},{"type":"choice","id":"1700543","body":"\u003cdiv>The spinal reflex points along the inside arch of the foot represent which part of the spine?\u003c/div>","pts":1,"feedback":"","choices":[{"id":"b77f94b0-9df7-485e-942e-793eeb32e2a8","text":"Only the lumbar spine"},{"id":"4543aec1-5bed-4a87-bd39-a9eae1157d67","text":"Cervical, thoracic, lumbar, and sacral spine"},{"id":"e1f2f58c-b4b1-44cd-a015-b1700863a548","text":"Only the cervical spine"},{"id":"855f8415-9e38-4c91-a523-0e3db7cd86e3","text":"The sciatic nerve"}],"correct":"4543aec1-5bed-4a87-bd39-a9eae1157d67","cfb":{}},{"type":"true-false","id":"1700544","body":"\u003cdiv>Plantar fasciitis is technically an inflammatory condition, as indicated by the \"-itis\" in its name.\u003c/div>","pts":1,"feedback":"","correct":false},{"type":"true-false","id":"1700545","body":"\u003cdiv>Plantar fasciitis occurrence is usually unilateral, affecting one foot.\u003c/div>","pts":1,"feedback":"","correct":true},{"type":"true-false","id":"1700546","body":"\u003cdiv>Reflexology is intended to directly diagnose and treat specific medical conditions.\u003c/div>","pts":1,"feedback":"","correct":false},{"type":"true-false","id":"1700547","body":"\u003cdiv>Reflexology can be performed while the client remains clothed.\u003c/div>","pts":1,"feedback":"","correct":true},{"type":"true-false","id":"1700548","body":"\u003cdiv>NSAIDs such as ibuprofen are commonly used to help manage plantar fasciitis symptoms.\u003c/div>","pts":1,"feedback":"","correct":true},{"type":"true-false","id":"1700549","body":"\u003cdiv>In the reflexology point chart, the pineal gland reflex point is associated with melatonin and sleep.\u003c/div>","pts":1,"feedback":"","correct":true},{"type":"matching","id":"1700550","body":"\u003cdiv>Match each reflexology foot location to what it corresponds to.\u003c/div>","pts":2,"feedback":"","prompts":[{"id":"eeab035b-740b-4f0a-b26d-98c2c6bf4914","text":"Base of the big toe"},{"id":"6e31347f-c543-4ad6-bdbb-de9285687525","text":"Tip of the toe, plantar side at a 45-degree angle"},{"id":"133fbf51-8e1f-4585-924c-58f5e7bfcd23","text":"Widest part of the big toe"},{"id":"ea655070-4df0-47b7-983c-4c81c5534411","text":"Heel of the foot"},{"id":"529b59f7-1178-41b6-be0e-7213116abd14","text":"Ball of the foot in line with the big toe"}],"answers":["Throat, thyroid, and parathyroid","Pineal gland (sleep/melatonin)","Pituitary gland","Sciatic nerve","Immune system support"],"correct":{"133fbf51-8e1f-4585-924c-58f5e7bfcd23":"Pituitary gland","529b59f7-1178-41b6-be0e-7213116abd14":"Immune system support","6e31347f-c543-4ad6-bdbb-de9285687525":"Pineal gland (sleep/melatonin)","ea655070-4df0-47b7-983c-4c81c5534411":"Sciatic nerve","eeab035b-740b-4f0a-b26d-98c2c6bf4914":"Throat, thyroid, and parathyroid"}},{"type":"matching","id":"1700551","body":"\u003cdiv>Match each plantar fasciitis treatment stage to its recommended massage session frequency.\u003c/div>","pts":2,"feedback":"","prompts":[{"id":"015f862f-c57d-465d-952a-ede97567c643","text":"Acute stage"},{"id":"83b5840d-eb0d-43a7-b942-1928e55eb1af","text":"Early chronic stage"},{"id":"ea3cccd6-bec4-40ef-b251-2c56a890a38a","text":"Maintenance (later chronic) stage"}],"answers":["30-minute sessions directly on the foot, twice a week","60-minute sessions once a week until the pain is managed","60-minute sessions once a month"],"correct":{"015f862f-c57d-465d-952a-ede97567c643":"30-minute sessions directly on the foot, twice a week","83b5840d-eb0d-43a7-b942-1928e55eb1af":"60-minute sessions once a week until the pain is managed","ea3cccd6-bec4-40ef-b251-2c56a890a38a":"60-minute sessions once a month"}}];</script>
+<script>
+(function () {
+  const root = document.getElementById('quiz');
+  const Q = QUIZ_DATA.filter(x => x.type !== 'stimulus').length;
+  let n = 0;
+  const box = 'margin: 0 0 22px; padding: 16px 20px; border: 1px solid #d1d1d1; border-radius: 6px; background: #fcfcfc;';
+  const fbx = (cls, h) => h ? `<div class="fb" style="display:none; margin-top:10px; padding:10px 14px; background:#f1f6f9; border-left: 4px solid #003865;">${h}</div>` : '';
+  root.innerHTML = QUIZ_DATA.map(q => {
+    if (q.type === 'stimulus') return `<div style="${box} background:#fff9e6; border-color:#ffcd00;"><strong>${q.title || ''}</strong>${q.body}</div>`;
+    n++;
+    let inner = '';
+    if (q.type === 'choice' || q.type === 'multi-answer') {
+      const kind = q.type === 'choice' ? 'radio' : 'checkbox';
+      inner = q.choices.map(c => `<label style="display:block; margin:6px 0;" data-id="${c.id}"><input type="${kind}" name="q${q.id}" value="${c.id}"> ${c.text}</label>`).join('');
+      if (q.type === 'multi-answer') inner = '<em>Select all that apply.</em>' + inner;
+    } else if (q.type === 'true-false') {
+      inner = ['true', 'false'].map(v => `<label style="display:block; margin:6px 0;" data-id="${v}"><input type="radio" name="q${q.id}" value="${v}"> ${v === 'true' ? 'True' : 'False'}</label>`).join('');
+    } else if (q.type === 'matching') {
+      inner = q.prompts.map(p => `<div style="margin:6px 0;" data-id="${p.id}">${p.text} → <select name="m${p.id}"><option value="">Choose…</option>${q.answers.map(a => `<option value="${a.replace(/"/g, '&quot;')}">${a}</option>`).join('')}</select> <span class="ans"></span></div>`).join('');
+    }
+    return `<div class="q" data-q="${q.id}" style="${box}"><div><strong>${n}.</strong> ${q.body} <span style="color:#777">(${q.pts} pt${q.pts == 1 ? '' : 's'})</span></div>${inner}<div class="res"></div>${fbx('', q.feedback)}</div>`;
+  }).join('');
+  const byId = Object.fromEntries(QUIZ_DATA.filter(x => x.type !== 'stimulus').map(q => [q.id, q]));
+  function grade() {
+    let got = 0, total = 0;
+    document.querySelectorAll('.q').forEach(el => {
+      const q = byId[el.dataset.q]; total += q.pts; let frac = 0, msg = '';
+      el.querySelectorAll('label,[data-id]').forEach(l => { l.style.background = ''; });
+      if (q.type === 'choice' || q.type === 'true-false') {
+        const sel = el.querySelector('input:checked'); const ok = sel && String(sel.value) === String(q.correct); frac = ok ? 1 : 0;
+        const cor = el.querySelector(`label[data-id="${q.correct}"]`); if (cor) cor.style.background = '#d4edda';
+        if (sel && !ok) sel.parentElement.style.background = '#f8d7da';
+        const cf = q.type === 'choice' && sel && q.cfb && q.cfb[sel.value]; if (cf) msg = cf;
+      } else if (q.type === 'multi-answer') {
+        const sel = [...el.querySelectorAll('input:checked')].map(i => i.value); const good = sel.filter(v => q.correct.includes(v)).length, bad = sel.length - good;
+        frac = Math.max(0, (good - bad) / q.correct.length);
+        el.querySelectorAll('label').forEach(l => { const c = q.correct.includes(l.dataset.id), s = sel.includes(l.dataset.id); if (c) l.style.background = '#d4edda'; else if (s) l.style.background = '#f8d7da'; });
+      } else if (q.type === 'matching') {
+        let right = 0;
+        q.prompts.forEach(p => { const r = el.querySelector(`[data-id="${p.id}"]`), v = r.querySelector('select').value, ok = v === q.correct[p.id]; if (ok) right++; r.querySelector('.ans').textContent = ok ? '✔' : '✘ ' + q.correct[p.id]; r.querySelector('.ans').style.color = ok ? '#155724' : '#721c24'; });
+        frac = right / q.prompts.length;
+      }
+      got += frac * q.pts;
+      el.querySelector('.res').innerHTML = `<p style="margin:8px 0 0; font-weight:bold; color:${frac === 1 ? '#155724' : '#721c24'};">${frac === 1 ? 'Correct' : frac > 0 ? 'Partly correct' : 'Not correct'}</p>${msg}`;
+      const f = el.querySelector('.fb'); if (f) f.style.display = 'block';
+    });
+    document.getElementById('score').textContent = `Score: ${Math.round(got * 100) / 100} out of ${total}`;
+  }
+  document.getElementById('check').onclick = grade;
+  document.getElementById('reset').onclick = () => { document.querySelectorAll('input').forEach(i => i.checked = false); document.querySelectorAll('select').forEach(s => s.value = ''); document.querySelectorAll('.q label,.q [data-id]').forEach(l => l.style.background = ''); document.querySelectorAll('.res').forEach(r => r.innerHTML = ''); document.querySelectorAll('.ans').forEach(a => a.textContent = ''); document.querySelectorAll('.fb').forEach(f => f.style.display = 'none'); document.getElementById('score').textContent = ''; };
+})();
+
+</script>
+</body>
+</html>

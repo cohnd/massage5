@@ -11,11 +11,12 @@ const MODULES = [
   { name: "Module 2", page: "module-2.html" },
   { name: "Module 3", page: "module-3.html" },
   { name: "Module 4", page: "module-4.html" },
-  { name: "Module 5", page: "module-coming-soon.html" },
-  { name: "Module 6", page: "module-coming-soon.html" },
-  { name: "Module 7", page: "module-coming-soon.html" },
-  { name: "Module 8", page: "module-coming-soon.html" },
-  { name: "Module 9", page: "module-coming-soon.html" },
+  { name: "Module 5", page: "module-5.html" },
+  { name: "Module 6", page: "module-6.html" },
+  { name: "Module 7", page: "module-7.html" },
+  { name: "Module 8", page: "module-8.html" },
+  { name: "Module 9", page: "module-9.html" },
+  { name: "Final Project", page: "final-project.html" },
 ];
 
 (function () {
