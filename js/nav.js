@@ -7,6 +7,7 @@
 /* Modules menu. To publish a module, change its page from
    "module-coming-soon.html" to the module's own file. */
 const MODULES = [
+  { name: "All Modules", page: "modules.html" },
   { name: "Module 1", page: "module-1.html" },
   { name: "Module 2", page: "module-2.html" },
   { name: "Module 3", page: "module-3.html" },
