@@ -174,6 +174,35 @@ const WORKOUTS = [
     cards: [{ t: 0, title: 'Follow along', text: 'Practice along with this guided energy work. Notice any shifts between before and after.' }]
   },
   {
+    id: 'reiki-self-healing',
+    n: 6,
+    title: 'Self Energy Healing Reiki',
+    kind: 'Reiki',
+    section: 'Movement and Breath',
+    youtube: 'sp4eWk2fkbg',
+    seconds: 755,
+    by: 'danielmt',
+    hosted: true, // our own video: a copy is in video/<id>.mp4 (plays from there, can be saved for offline) with YouTube as the fallback
+    alt: true,
+    note: 'The video is mostly quiet between the spoken cues. The times follow the video.',
+    cards: [
+      { t: 0, title: 'Begin', text: 'Place your hands together in front of you and settle in. The video is quiet between cues: stay with each position for as long as it feels right.' },
+      { t: 42, title: 'Eyes', text: 'Place the palms of your hands over your eyes.' },
+      { t: 97, title: 'Temples', text: 'Move your hands to your temples.' },
+      { t: 168, title: 'Back of the head', text: 'Move your hands to the back of your head.' },
+      { t: 215, title: 'Throat', text: 'Move your hands to your throat.' },
+      { t: 273, title: 'Heart', text: 'Move your hands to your heart.' },
+      { t: 334, title: 'Solar plexus', text: 'Move your hands to your solar plexus.' },
+      { t: 398, title: 'Abdomen', text: 'Move your hands to your abdomen.' },
+      { t: 457, title: 'Groin', text: 'Move your hands to the groin area.', tip: 'Skip a position, or rest your hands nearby, if it does not feel comfortable.' },
+      { t: 528, title: 'Shoulders', text: 'Move your hands to your shoulders.' },
+      { t: 588, title: 'Shoulder blades', text: 'Reach your hands toward your shoulder blades.' },
+      { t: 647, title: 'Kidney area', text: 'Move your hands to the kidney area at the low back.' },
+      { t: 712, title: 'Tailbone', text: 'Move your hands to your tailbone.' },
+      { t: 740, title: 'Seal the practice', text: 'Repeat three times: I seal this process with divine love and wisdom.' }
+    ]
+  },
+  {
     id: 'taiji-flow-foundations',
     n: 7,
     title: 'Taiji Flow Foundations',
@@ -221,6 +250,20 @@ const WORKOUTS = [
       { t: 1435, title: 'Open the heart', text: 'The very last thing is opening the heart. Sink the chi once more, and as you come up go a little higher, to the top of your head. Come down, the hand comes up over the belly and up to your heart space. Push that energy up to the heart space, come down and around, and make a diamond shape with your hands in front of your heart. Push out and beam that heart energy out toward the world, then release.' },
       { t: 1518, title: 'Beam it out and sink the chi', text: 'Release the belly, lift that heart energy into your heart and release it down. Come around, come up with the diamond in front of your heart space, and beam the heart energy out a little further this time, and a little further. Release and sink the chi.' }
     ]
+  }
+,
+  {
+    id: 'taiji-flow-foundations-silent',
+    n: 7,
+    title: 'Taiji Flow Foundations (silent cueing)',
+    kind: 'Taiji',
+    section: 'Movement and Breath',
+    youtube: 'DBKvCAbQhmk',
+    seconds: 1205,
+    by: 'danielmt',
+    hosted: true, // our own video: a copy is in video/<id>.mp4 (plays from there, can be saved for offline) with YouTube as the fallback
+    alt: true,
+    cards: [{ t: 0, title: 'Follow along', text: 'The same Taiji flow as the guided video, with only silent cues. Once you know the sequence, move with your breath and let the flow carry you.', tip: 'New to it? Do the guided Taiji Flow Foundations first.' }]
   }
 ,
   {
