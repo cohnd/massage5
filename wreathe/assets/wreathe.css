@@ -174,3 +174,10 @@ details.sub>summary::after{content:'\203A';font-size:1.4rem;line-height:1;transi
 details.sub[open]>summary::after{transform:rotate(90deg)}
 details.sub[open]>summary{margin-bottom:.6rem}
 details.sub .row{margin-bottom:.6rem}
+/* Back (main) and All practices (smaller) when Wreathe was opened from another page */
+.backrow{display:flex;align-items:center;gap:1rem}
+.back.main{font-weight:650;font-size:1rem;background:#ffffff26;border:1px solid #ffffff55;border-radius:999px;padding:.3rem .9rem;opacity:1}
+.back.main:hover{background:#ffffff3d;text-decoration:none}
+.back.alt{font-size:.82rem;opacity:.8}
+#backhere:not(:empty){margin-bottom:.6rem}
+#btnSave[hidden]{display:none}

@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="assets/wreathe.css">
 </head><body>
 <header class="hero"><div class="in">
+  <div id="backhere"></div>
   <div class="brand">
     Wreathe
   </div>
@@ -14,7 +15,9 @@
   <section class="stats" id="stats" aria-label="Your progress"></section>
   <div class="list" id="list"></div>
 </main>
-<script src="assets/store.js"></script><script src="assets/points.js"></script><script src="assets/offline.js"></script><script src="data/workouts.js"></script>
+<!--files:scripts-->
+<script src="assets/store.js"></script><script src="assets/points.js"></script><script src="assets/offline.js"></script><script src="assets/back.js"></script><script src="data/workouts.js"></script>
+<!--/files:scripts-->
 <script>
   const S = WreatheStore.Store.completions(), sm = WreathePoints.summary(S);
   document.getElementById('stats').innerHTML =
@@ -39,6 +42,7 @@
     '<details class="sub"' + (location.hash === '#' + g.name.toLowerCase().replace(/\W+/g, '-') ? ' open' : '') + '><summary><span>' + esc(g.name) + '</span><small>' + g.items.length + ' practices</small></summary>' + g.items.map(row).join('') + '</details>'
   ).join('');
   /* practices saved on this device (the download button on a practice) are marked: they work with no internet */
+  { const b = WreatheBack.backLink(document, window); if (b) document.getElementById('backhere').appendChild(b); } // opened from another page: a Back button to it
   WreatheOffline.register();
   WORKOUTS.filter(w => w.hosted).forEach(w => WreatheOffline.status(w.id).then(m => {
     const small = m && m.done && document.querySelector('.row[data-w="' + w.id + '"] small');
