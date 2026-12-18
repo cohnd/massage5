@@ -46,3 +46,21 @@ const MODULES = [
         </details>
     </div>`);
 })();
+
+/* Prev / Next buttons at the bottom of every module page (Module 1 to Module 9, then the Final Project).
+   The first page has no Previous and the last has no Next: those show greyed out. */
+(function () {
+  const order = MODULES.filter((m) => m.page !== "modules.html");
+  const here = location.pathname.split("/").pop() || "index.html";
+  const i = order.findIndex((m) => m.page === here);
+  if (i < 0) return;
+  const base = "display: inline-block; padding: 12px 25px; border-radius: 4px; min-width: 150px; text-align: center; text-decoration: none; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 16px;";
+  const on = base + " background-color: #003865; color: #ffffff;";
+  const off = base + " background-color: #e3e7ea; color: #9aa3a9; cursor: not-allowed;";
+  const make = (m, label) => m
+    ? `<a style="${on}" href="${m.page}">${label}</a>`
+    : `<span style="${off}" aria-disabled="true">${label}</span>`;
+  const prev = order[i - 1], next = order[i + 1];
+  const html = `<nav aria-label="Module pages" style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; padding: 25px 20px 35px;">${make(prev, "← Prev" + (prev ? ": " + prev.name : ""))}${make(next, (next ? "Next: " + next.name : "Next") + " →")}</nav>`;
+  document.addEventListener("DOMContentLoaded", () => document.body.insertAdjacentHTML("beforeend", html));
+})();
