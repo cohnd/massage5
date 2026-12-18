@@ -1,9 +1,9 @@
 /* Wreathe's service worker: keeps the pages and code so the site opens with no connection.
    The videos are NOT kept here (assets/offline.js keeps them, when you press Save).
    Pages and code are fetched from the network first (so a change shows up at once) and the last copy is used when there is none. */
-var CACHE = 'wreathe-shell-1';
+var CACHE = 'wreathe-shell-2';
 var SHELL = ['./', 'index.html', 'workout.html', 'assets/wreathe.css', 'assets/store.js', 'assets/points.js', 'assets/tracker.js',
-  'assets/captions.js', 'assets/offline.js', 'assets/workout.js', 'data/workouts.js'];
+  'assets/captions.js', 'assets/offline.js', 'assets/breaks.js', 'assets/workout.js', 'data/workouts.js'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(SHELL.map(function (u) { return c.add(new Request(u, { cache: 'reload' })).catch(function () {}); }));

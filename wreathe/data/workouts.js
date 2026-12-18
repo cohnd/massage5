@@ -3,6 +3,7 @@
      cards: [ { t: <seconds into the video>, title, text, tip?, rows?: [[label, value], ...] } ] }
    section = the heading the practice is listed under on the home page.
    n = the number shown on the home page (a second video for the same practice has alt: true and shares the number).
+   submenu: true = listed under a submenu at the end of the home page (its own numbering, no number shortcut); youtube: null = only our own copy exists.
    Each card is one part of the practice: it shows while the video is in that part, and tapping it jumps there.
    The cards are not graded: they only tell you what to do now and show how far you are.
    Cards for the danielmt videos are written from the video's own captions (YouTube auto-captions: data/source/).
@@ -314,6 +315,123 @@ const WORKOUTS = [
       { t: 753, title: 'Left foot: sciatic nerve and ankle', text: 'Work the whole heel back and forth for the sciatic nerve, then the ankle points in front of the ankle bones from the outside toward the inside, several times.' },
       { t: 786, title: 'Left foot: lymph drainage and chest', text: 'The back of the ankle (Achilles tendon) and between the toes, moving toward the heart. Then the chest, from medial to lateral.' },
       { t: 807, title: 'All the points together', text: 'The video ends with a map of all the points on the sole, and the remaining points on the top of the foot and the ankle.' }
+    ]
+  },
+  {
+    id: 'zoom-taiji-qigong-warmup',
+    n: 1,
+    title: 'Tai Chi Qigong Warm-Up',
+    kind: 'Qigong',
+    section: 'Zoom Recording',
+    submenu: true, // listed under the Zoom Recording submenu at the end of the home page, numbered on their own
+    youtube: null, // not on YouTube: only our own copy (video/<id>.mp4)
+    seconds: 772,
+    by: 'danielmt',
+    hosted: true, // our own video: a copy is in video/<id>.mp4 (plays from there, can be saved for offline)
+    cards: [
+      { t: 0, title: 'Shake out the hands and arms', text: 'Shake out each hand, starting with the right or whichever side you like: through the fingers, the elbow and the shoulder. Then the other side, then both together.' },
+      { t: 29.5, title: 'Shake out the legs and body', text: 'Shake out one leg, then the other, then your whole body, and jump up and down.' },
+      { t: 43.5, title: 'Clap over the head', text: 'Inhale, rub your hands together and clap three times over your head.' },
+      { t: 51.9, title: 'Tap the head and neck', text: 'Tap gently over your head and back to your neck, with closed fists or your palms. Rub back and down.' },
+      { t: 69.3, title: 'Stretch and knead the neck', text: 'Inhale and gently stretch your neck to one side and feel it release, then the other side. Rest your chin on your chest to open the back of the neck, then turn your head gently to each side. Knead from the base of your neck up to your head.' },
+      { t: 104.3, title: 'Tap down the arms, rotate the fingers', text: 'Tap down your shoulder and arm on each side. Rotate each finger and flick it off the end, gently, on both hands. Remember to breathe.' },
+      { t: 116.5, title: 'Tap the back, belly and legs', text: 'Tap down either side of the spine along the bladder channel, around the hips and down the legs, a few times. Rub your stomach vigorously and flick it away. Tap down the outside of the legs and up the inside.' },
+      { t: 157.5, title: 'Rotate the ankles', text: 'Rotate each ankle, right and then left. Lean forward onto the toes, tuck them under and rotate a little.' },
+      { t: 183.4, title: 'Sit and massage the feet', text: 'Sit down and massage the soles of your feet with your elbow, your fist or any tool you like. Rotate each toe and flick it away, then switch sides.', tip: 'Let go of anything that happened before this moment and just be here, present.' },
+      { t: 227.6, title: 'Tap the arms and chest', text: 'Stand back up. Tap down the arm, back up the inside of the arm and across the chest, down the outside and up the inside. One more time on each side.' },
+      { t: 241.3, title: 'Swing the body', text: 'Swing from side to side, bending your knees, twisting and rotating your body. Breathe deeply and notice what it feels like to be here now. Swing until your hands reach the edge of your collarbone, the lung 1 point at the pec area.' },
+      { t: 285.3, title: 'Activate the hands', text: 'Bring your palms up the back, then forward, and punch forward. Sink the chi, then hold the chi at the dantian between each pose.' },
+      { t: 309.8, title: 'Painting the wall', text: 'Now the 18 stances begin. Start with painting the wall: breathe in as you come up and out as you come down, through your nose, with your tongue touching the roof of your mouth just behind your front teeth.' },
+      { t: 338.3, title: 'Open the chest', text: 'Like painting the wall, breathe in as you come out and out as you come in, opening the chest. One more time.' },
+      { t: 350.7, title: 'Rainbow dance', text: 'Feet a little wider apart. One hand goes on top with the palm facing down toward the top of your head, the other hand comes out, and they change like a rainbow dancing over your head.' },
+      { t: 377.4, title: 'Drift and part the clouds', text: 'Feel a gentle breeze as your hands drift like clouds. Sink the chi, then part the clouds: come up and out, parting the clouds above you.' },
+      { t: 396.8, title: 'Roll the arms', text: 'One arm goes back and comes forward, pushing past the other arm, rolling the arms.' },
+      { t: 402.3, title: 'Row the boat', text: 'Row the boat with your arms moving wide, only as far as is comfortable. Breathe in, breathe out.', tip: 'Nothing should cause pain. That is the number one rule of self-care.' },
+      { t: 441.1, title: 'Lift the ball, look to the moon', text: 'Lift the ball across the body. Then look to the moon: it is similar, but you twist and look back while the other hand brushes past the leg. Stay within your range of comfort, with your knees and elbows bent.' },
+      { t: 493.8, title: 'Push the palms', text: 'One hand comes forward and the other comes back. This is number nine: halfway through the 18 stances.' },
+      { t: 510.6, title: 'Cloud hands', text: 'Back to cloud hands, the breeze carrying your hands back and forth. Your elbows lead and your eyes follow the top hand.' },
+      { t: 536.3, title: 'Scoop the sea', text: 'Step into a bow stance with your feet a little more than hip width apart and your knees bent, as if walking on railroad tracks with one foot on each track. Come back, come down and scoop up the sea water and splash it on your face to wake you up. Then switch sides.' },
+      { t: 583.8, title: 'Push the waves', text: 'Push forward and back, shifting your weight from the back foot to the front foot. You can come up onto your heel as you come back. Your knees stay bent. Breathe in, breathe out, then switch sides.' },
+      { t: 608.9, title: 'Punch', text: 'Hands go by your hips, then punch. Your knees stay bent and bend a little further as you punch. Breathe out as you punch and in as you pull your hand back, nice and slow.' },
+      { t: 636.3, title: 'Flying wild goose', text: 'Keep your knees bent and your hips neutral. Notice any tension in your face or neck and breathe into it. Imagine flying up in the clouds, looking down on the world with no troubles.' },
+      { t: 679.7, title: 'Rotate the wheel', text: 'Come down and around three times to each side, then change direction.' },
+      { t: 693.2, title: 'Flying pigeon', text: 'Get into your bow stance again and fly in this direction, shifting your weight from the back foot to the front, then switch sides. Breathe out as you move forward and in as you go back, opening up your chest.' },
+      { t: 724.4, title: 'Bounce the ball', text: 'Number 17: marching and bouncing the ball. Your hand comes up and your leg comes up with it, as if there is a string attached to each leg. Try moving the opposite leg with the hand and notice whether balance is harder on one side.' },
+      { t: 756.9, title: 'Sink and balance the chi', text: 'Sink the chi, then balance the chi: bring it up, down, up to the heart area and back down. One more sinking of the chi to finish.' }
+    ]
+  },
+  {
+    id: 'zoom-seated-joint-mobilization',
+    n: 2,
+    title: 'Seated Joint Mobilization',
+    kind: 'Mobility',
+    section: 'Zoom Recording',
+    submenu: true, // listed under the Zoom Recording submenu at the end of the home page, numbered on their own
+    youtube: null, // not on YouTube: only our own copy (video/<id>.mp4)
+    seconds: 454,
+    by: 'danielmt',
+    hosted: true, // our own video: a copy is in video/<id>.mp4 (plays from there, can be saved for offline)
+    cards: [
+      { t: 0, title: 'Toes', text: 'Sit comfortably, on the ground or in a chair. Flex and extend the toes. Each movement is meant to be done 21 times; seven is fine for many of them.', tip: 'If anything hurts, do not do it, or do it differently.' },
+      { t: 20.9, title: 'Ankles and knees', text: 'Move up from the toes to the ankles. Then the knees: put your hand under your lower hamstring and mobilize the knee joint. Do the other side.' },
+      { t: 36.3, title: 'Hips', text: 'Lean back onto your hands and move the hip in, out and around. Switch sides. You are mobilizing the hip joint and lubricating it with synovial fluid.' },
+      { t: 71.9, title: 'Torso circles', text: 'Circle the torso a few times clockwise, then reverse and go a few times counterclockwise.' },
+      { t: 96, title: 'Rib cage circles', text: 'Keep your hips grounded and still and move just your rib cage, as if swirling wine around inside a wine glass. Go in both directions. Do not forget to breathe.' },
+      { t: 126.9, title: 'Twist the trunk', text: 'Twist your trunk from right to left and back while brushing across with the other arm: a little self-massage and a joint mobilization together.' },
+      { t: 144, title: 'Shrug the shoulders', text: 'Shrug your shoulders up and hold them for a few seconds, then let them drop. You can also shrug up and push the shoulders back a little, as long as none of it hurts.' },
+      { t: 180.7, title: 'Circle the shoulders', text: 'Circle each shoulder opposite the other, several times, then switch.' },
+      { t: 201, title: 'Shoulder and elbow circles', text: 'Put your fingertips on the tops of your shoulders and bring your elbows in, up and out, several times. Then go the other way.' },
+      { t: 211.2, title: 'Elbows', text: 'Fingers stay on your shoulders as you extend your arms out and in, straightening fully and touching your shoulders when fully bent. Your upper arm stays fairly still; the forearm does the moving.' },
+      { t: 239.9, title: 'Wrists', text: 'Hands go out and move up and down. If your arms get tired, hold them down by your sides. Fast or slow, whichever feels better.' },
+      { t: 265.5, title: 'Fingers', text: 'Fingers out, curl them into a fist and extend again: the fingertips go into the palms and out, warming up the joints of the hand.' },
+      { t: 295.3, title: 'Nod the head', text: 'Sit on the backs of your hands with the palms down, tall and straight. Chin goes up and chin goes down, mobilizing the top of the neck where the skull meets the first vertebra (C1, the atlas).' },
+      { t: 315.8, title: 'Turn the neck', text: 'Still sitting on your hands, turn your neck from side to side. This rotation happens between C1 and C2. Do it several times.' },
+      { t: 336.1, title: 'Tilt and roll the neck', text: 'Tilt your head from side to side, then slowly roll it in both directions. Be gentle with your neck.', tip: 'Do less than you think you can. Even a movement too small to see beats no movement and beats injuring your neck. If you feel popping or noises, do less.' },
+      { t: 392.6, title: 'Open and close the jaw', text: 'Open and close the jaw seven to 21 times. This helps with TMJ problems. You can also work the masseter muscle with your fingers as you do it.' },
+      { t: 410.4, title: 'Eyes', text: 'Move only your eyes; your head stays completely still. Go up and down, left and right, then circle the eyes: upper left to upper right, lower right, lower left. Then switch directions.', tip: 'Do less than the maximum range your eyes can reach.' }
+    ]
+  },
+  {
+    id: 'zoom-full-body-self-massage',
+    n: 3,
+    title: 'Full Body Self-Massage',
+    kind: 'Self massage',
+    section: 'Zoom Recording',
+    submenu: true, // listed under the Zoom Recording submenu at the end of the home page, numbered on their own
+    youtube: null, // not on YouTube: only our own copy (video/<id>.mp4)
+    seconds: 1253,
+    by: 'danielmt',
+    hosted: true, // our own video: a copy is in video/<id>.mp4 (plays from there, can be saved for offline)
+    cards: [
+      { t: 0, title: 'Face', text: 'Warm up your hands. With your fingers start at the eyebrow, go up over the head and down and out on the chin, three times. Then start at the same place, come up and out on the forehead and down on the chin again.', tip: 'We hold so much tension in our faces. Put your intention there.' },
+      { t: 60.2, title: 'Nose and sides of the face', text: 'Start with your fingers right at the top of the nose and come straight out to the sides.' },
+      { t: 85.8, title: 'Lips, chin and neck', text: 'Your hand goes across your face as you turn your head, with the pointer and middle fingers above and below the lip. Switch sides, then do it with both hands, turning your head back and forth. Feel your fingers drag along the neck and chin. Then the back of the hand goes to the side and under the chin, switching hands, brushing from one ear under the chin to the other ear and back.' },
+      { t: 146.5, title: 'Ears', text: 'Middle finger in front of your ear and pointer finger behind it, going back and forth and massaging the area around the ear.' },
+      { t: 159.8, title: 'Close the senses', text: 'Little and ring fingers above and below the mouth, middle finger plugging the nose, pointer fingers over the eyes and thumbs pressing in at the ears. Engage your throat and clench as you close off all the senses, hold your breath for a second and then relax. Do this several times.', tip: 'This one takes a little time to get right.' },
+      { t: 281.5, title: 'Neck: glide outward', text: 'Your fingers glide from the center of the neck outward, both sides at the same time. Then alternate, one side and then the other.' },
+      { t: 327.8, title: 'Back of the neck', text: 'Grip the back of your neck and push from the elbow, dragging your fingers along the side of the neck. Do not go past the sternocleidomastoid toward the front of the neck. Do both sides.' },
+      { t: 363.3, title: 'Press under the skull', text: 'Press a fingertip into the groove at the base of the skull and lean your head toward that finger, tilting the head back as the thumb presses in. Both sides.', tip: 'Nothing should hurt. Keep the pressure tolerable for your body.' },
+      { t: 400, title: 'Shoulders', text: 'Reach a hand back over the same shoulder and use leverage, curling your fingers into the muscle. Do each side a few times, then both hands at once: come down, shoulders up, using your whole arm.' },
+      { t: 442.9, title: 'Thumb above the collarbone', text: 'Turn your head to the left without twisting. Press your left thumb in above the collarbone and below the trapezius muscle and slowly turn your head to the right. Then the other side.', tip: 'Do not press too hard if it causes any pain.' },
+      { t: 513.2, title: 'Brush the arms', text: 'Brush down the back of your arm and up the front, on both sides. You can also go all the way back and then down the side of your body. A few times.' },
+      { t: 542.2, title: 'Beat the arms', text: 'Beat down the back of the arm and the inside of the arm with your palm or fist, then the other arm.' },
+      { t: 565.3, title: 'Forearms', text: 'A good one for carpal tunnel: put your hand backwards if that is comfortable, lean forward a little and massage up and down your forearm. Then do the same with your thumbs on the inside of the forearm.', tip: 'Skip it if it is outside your range of motion.' },
+      { t: 628.7, title: 'Arms from another position', text: 'Put your hand under your knee or under your ankle and massage the arm from there. The position of the arm reaches different muscles. Both sides.' },
+      { t: 660.5, title: 'Palms', text: 'Massage the palm of your hand. Then make a little C with the hand, push the other hand over it and lever with your arm, in a way that feels comfortable. Massage outward across the rest of the palm.' },
+      { t: 753.3, title: 'Fingers', text: 'Gently pull and mobilize each finger, or squeeze the fingers.', tip: 'Pulling fingers is not for everyone: with bad arthritis it can aggravate the joints.' },
+      { t: 788.3, title: 'Chest', text: 'Reach one hand across the chest and massage along the outer edge of the pec, into the armpit area, with the other hand back behind you. Both sides.', tip: 'A massage gun works well on the pecs.' },
+      { t: 821.7, title: 'Belly and back', text: 'Rub your belly with one hand while the other hand moves behind your back. They switch and go around. It feels awkward at first and gets more natural with practice. Do it in both directions.' },
+      { t: 863.3, title: 'Massage the back', text: 'Get up on your knees if that is comfortable. Work the back along the bladder meridian, from the iliac crest as high as is comfortable, with your knuckles or your thumbs. Move with your hips: inhale as you slouch, exhale as you push in and look up.' },
+      { t: 917.9, title: 'Beat the back', text: 'Get down into a child\'s pose and beat the back.' },
+      { t: 926.4, title: 'Beat the hips', text: 'In mermaid pose, beat the butt. A great place for a massage gun, to get into the piriformis and hip rotator muscles. Switch sides.' },
+      { t: 953.2, title: 'Brush the legs', text: 'Brush the legs like the arms: from the inner thigh down to the soles of the feet, then up along the outside of the legs and the hips. Do it several times.' },
+      { t: 997.2, title: 'Upper leg', text: 'Back in mermaid pose, use your forearm to massage down the inner side of the upper leg, then switch sides. Notice whether one side is sorer or tighter than the other. Your palms work too.' },
+      { t: 1033.8, title: 'Outer leg', text: 'Work the outer side of the leg in the same position, or squeeze the outer leg. Experiment and see what works for you.' },
+      { t: 1062.6, title: 'Back of the upper leg', text: 'Alternating finger pulls up and down the back of the upper leg, both sides.' },
+      { t: 1084.3, title: 'Lower leg', text: 'Give the back of the lower leg some kneading, then press along the calf with your thumbs. For the front of the lower leg, press as you did on the front of the upper leg, or sit cross-legged and work the areas with tension.' },
+      { t: 1139.4, title: 'Feet', text: 'Put one foot up and dig in with your elbow, securing the foot. A massage gun also feels good here if you have foot issues.' },
+      { t: 1178, title: 'Thumbs up the soles', text: 'Two thumbs up the sole of each foot, dragging the thumb up. Use your tools if you have them, like a wooden ball on the end of a handle.' },
+      { t: 1200.2, title: 'Top of the foot and toes', text: 'Fingers on the top of the foot and the heels of the thumbs in the sole, pressing in and squeezing the foot. Then gently mobilize and pull each toe and bend all the toes together. Stretch out the top of the foot.' }
     ]
   }
 ];

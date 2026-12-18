@@ -4,6 +4,8 @@
      Store.addCompletion(event)   save one finished workout (see the event shape below)
      Store.completions()          every saved event, oldest first
      Store.getSettings() / Store.setSettings(obj)
+     Store.getPosition(workout) / Store.setPosition(workout, seconds) / Store.clearPosition(workout)
+                                  where the viewer was in a video (to carry on from there next time)
 
    event = { id, workout, startedAt, finishedAt, secondsWatched, points, rules }
      id               a unique text id (made here, so the same event can be uploaded later without being added twice)
@@ -68,6 +70,21 @@
       },
       setSettings: function (obj) {
         return write('settings', Object.assign(read('settings', {}), obj));
+      },
+      getPosition: function (workout) {
+        var p = read('positions', {})[workout];
+        return typeof p === 'number' && p > 0 ? p : 0;
+      },
+      setPosition: function (workout, seconds) {
+        var all = read('positions', {});
+        all[workout] = Math.round(seconds);
+        return write('positions', all);
+      },
+      clearPosition: function (workout) {
+        var all = read('positions', {});
+        if (!(workout in all)) return true;
+        delete all[workout];
+        return write('positions', all);
       }
     };
   }
