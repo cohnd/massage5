@@ -45,7 +45,7 @@
     '<details class="sub"' + (location.hash === '#' + g.name.toLowerCase().replace(/\W+/g, '-') ? ' open' : '') + '><summary><span>' + esc(g.name) + '</span><small>' + g.items.length + ' practices</small></summary>' + g.items.map(row).join('') + '</details>'
   ).join('');
   /* practices saved on this device (the download button on a practice) are marked: they work with no internet */
-  { const b = WreatheBack.backLink(document, window); if (b) document.getElementById('backhere').appendChild(b); } // opened from another page: a Back button to it
+  { const b = WreatheBack.backLink(document, window, { remembered: true }); if (b) document.getElementById('backhere').appendChild(b); } // opened from another page: a Back button to it
   WreatheShortcuts.attach(document.getElementById('kbhome'), 'home');
   WreatheOffline.register();
   WORKOUTS.filter(w => w.hosted).forEach(w => WreatheOffline.status(w.id).then(m => {
