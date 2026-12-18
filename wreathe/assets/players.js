@@ -16,6 +16,7 @@
       getCurrentTime: function () { return v.currentTime; },
       getPlayerState: function () { return v.ended ? 0 : v.paused ? 2 : 1; },
       getPlaybackRate: function () { return v.playbackRate; },
+      setPlaybackRate: function (r) { v.playbackRate = r; },
       seekTo: function (t) { v.currentTime = t; },
       playVideo: function () { return v.play(); },
       pauseVideo: function () { v.pause(); },
@@ -39,7 +40,13 @@
     v.addEventListener('play', function () { onState({ data: 1 }); });
     v.addEventListener('pause', function () { onState({ data: 2 }); });
     v.addEventListener('ended', function () { onState({ data: 0 }); });
-    return { el: v, player: adapter(v) };
+    var player = adapter(v);
+    /* captions on / off (the same switch as the CC item in the browser's own player menu) */
+    player.hasCaptions = function () { return !!src.srt && !!v.textTracks && v.textTracks.length > 0; };
+    player.captionsOn = function () { return player.hasCaptions() && v.textTracks[0].mode === 'showing'; };
+    player.setCaptions = function (on) { if (player.hasCaptions()) v.textTracks[0].mode = on ? 'showing' : 'hidden'; };
+    player.onCaptionsChange = function (fn) { if (v.textTracks && v.textTracks.addEventListener) v.textTracks.addEventListener('change', fn); };
+    return { el: v, player: player };
   }
 
   /* loads YouTube's player into the element with id elId; ready(player) is called once it exists */

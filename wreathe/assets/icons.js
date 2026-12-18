@@ -15,6 +15,7 @@
     down: svg('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'),
     only: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10l-2 2 2 2M16 10l2 2-2 2"/>'),
     text: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M13 9h5M13 12h5M13 15h5"/><path d="M6 9h4v6H6z"/>'),
+    ring: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/>'),
     check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.4)
   };
 });

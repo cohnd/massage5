@@ -6,6 +6,8 @@
      Store.getSettings() / Store.setSettings(obj)
      Store.getPosition(workout) / Store.setPosition(workout, seconds) / Store.clearPosition(workout)
                                   where the viewer was in a video (to carry on from there next time)
+     Store.getPlayed(workout) / Store.setPlayed(workout, seconds)
+                                  the seconds really played so far in that unfinished practice (cleared with the position)
 
    event = { id, workout, startedAt, finishedAt, secondsWatched, points, rules }
      id               a unique text id (made here, so the same event can be uploaded later without being added twice)
@@ -80,7 +82,19 @@
         all[workout] = Math.round(seconds);
         return write('positions', all);
       },
+      /* the seconds really played so far, kept with the position so a practice finished in two sittings still counts */
+      getPlayed: function (workout) {
+        var p = read('played', {})[workout];
+        return typeof p === 'number' && p > 0 ? p : 0;
+      },
+      setPlayed: function (workout, seconds) {
+        var all = read('played', {});
+        all[workout] = Math.round(seconds);
+        return write('played', all);
+      },
       clearPosition: function (workout) {
+        var played = read('played', {});
+        if (workout in played) { delete played[workout]; write('played', played); }
         var all = read('positions', {});
         if (!(workout in all)) return true;
         delete all[workout];

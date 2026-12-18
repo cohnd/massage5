@@ -140,8 +140,26 @@ const WORKOUTS = [
     ]
   },
   {
-    id: 'taijifit-first-2-combos',
+    id: 'eft-tapping-anxiety',
     n: 5,
+    title: 'EFT Tapping for Anxiety',
+    kind: 'Breathing',
+    section: 'Movement and Breath',
+    youtube: 'cpByOER6xv4',
+    seconds: 582,
+    by: 'Inner Work with Evan',
+    note: 'The parts follow the chapters the video itself lists. Follow the video for what to say and where to tap.',
+    cards: [
+      { t: 0, title: 'Introduction to EFT', text: 'Settle in and listen to how the practice works.' },
+      { t: 35, title: 'Setting intentions', text: 'Follow along as the video sets up what you are working with.' },
+      { t: 161, title: 'Processing physical emotion', text: 'Follow along with the tapping and the breathing for this part.', tip: 'Go gently. Pause the video whenever you need to.' },
+      { t: 305, title: 'Cultivating inner safety', text: 'Follow along as the video turns toward calm and safety.' },
+      { t: 446, title: 'Conclusion and breathing', text: 'Finish with the breathing, and take a moment before you carry on with your day.' }
+    ]
+  },
+  {
+    id: 'taijifit-first-2-combos',
+    n: 6,
     title: 'TaijiFit First Two Combos',
     kind: 'Taiji',
     section: 'Movement and Breath',
@@ -165,7 +183,7 @@ const WORKOUTS = [
   },
   {
     id: 'reiki-self-treatment',
-    n: 6,
+    n: 7,
     title: 'Reiki Self-Treatment',
     kind: 'Reiki',
     section: 'Movement and Breath',
@@ -176,7 +194,7 @@ const WORKOUTS = [
   },
   {
     id: 'reiki-self-healing',
-    n: 6,
+    n: 7,
     title: 'Self Energy Healing Reiki',
     kind: 'Reiki',
     section: 'Movement and Breath',
@@ -205,7 +223,7 @@ const WORKOUTS = [
   },
   {
     id: 'taiji-flow-foundations',
-    n: 7,
+    n: 8,
     title: 'Taiji Flow Foundations',
     kind: 'Taiji',
     section: 'Movement and Breath',
@@ -255,7 +273,7 @@ const WORKOUTS = [
 ,
   {
     id: 'taiji-flow-foundations-silent',
-    n: 7,
+    n: 8,
     title: 'Taiji Flow Foundations (silent cueing)',
     kind: 'Taiji',
     section: 'Movement and Breath',
@@ -269,7 +287,7 @@ const WORKOUTS = [
 ,
   {
     id: 'head-neck-self-massage',
-    n: 8,
+    n: 9,
     title: 'Head and Neck Self-Massage',
     kind: 'Self massage',
     section: 'Self-Massage',
@@ -280,7 +298,7 @@ const WORKOUTS = [
   },
   {
     id: 'self-reflexology',
-    n: 9,
+    n: 10,
     title: 'Reflexology',
     kind: 'Reflexology',
     section: 'Self-Massage',

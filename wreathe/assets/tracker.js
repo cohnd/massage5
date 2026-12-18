@@ -23,24 +23,34 @@
 
   function Tracker(videoSeconds, cards) {
     var last = null,
+      lastNow = null,
       played = 0,
       furthest = 0,
       t = 0;
     return {
       /* time = the player's current time (s), playing = true while it is playing, rate = playback speed */
-      tick: function (time, playing, rate) {
+      tick: function (time, playing, rate, now) {
         rate = rate || 1;
         t = time;
         if (time > furthest) furthest = time;
         if (playing && last !== null) {
-          var step = time - last;
-          if (step > 0 && step <= MAXGAP * rate) played += step; // seconds of the video that were really played (at 2x speed a minute of video still counts as a minute)
+          var step = time - last, allowed = MAXGAP * rate;
+          /* a browser may check only now and then (a tab in the background, a phone with the screen off); a longer gap
+             still counts as played when the clock says that much time passed. A jump is not: it takes no time. */
+          if (now !== undefined && lastNow !== null) allowed = Math.max(allowed, ((now - lastNow) / 1000 + 0.75) * rate);
+          if (step > 0 && step <= allowed) played += step; // seconds of the video that were really played (at 2x speed a minute of video still counts as a minute)
         }
         last = time;
+        lastNow = now === undefined ? null : now;
+      },
+      /* seconds already played in an earlier sitting of the same practice (see resume.js); 0 starts the count again */
+      setPlayed: function (seconds) {
+        played = Math.max(0, +seconds || 0);
       },
       /* after a pause, a seek or a new video: forget where the last tick was */
       reset: function () {
         last = null;
+        lastNow = null;
       },
       card: function () {
         return cardAt(cards, t);

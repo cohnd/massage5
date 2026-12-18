@@ -19,7 +19,7 @@
       if (!player || !player.getCurrentTime || ctx.done()) return;
       var ct = player.getCurrentTime();
       if (ct > W.seconds - END || player.getPlayerState() === 0) store.clearPosition(W.id);
-      else if (ct >= MIN) store.setPosition(W.id, ct);
+      else if (ct >= MIN) { store.setPosition(W.id, ct); store.setPlayed(W.id, ctx.T.secondsPlayed()); }
     }
     /* called often (the page's 500 ms poll): saves at most every 3 seconds, and only while playing */
     function tick(playing, now) {
@@ -32,11 +32,13 @@
       if (p < MIN || p > W.seconds - END) { store.clearPosition(W.id); return; }
       player.seekTo(p, true);
       ctx.T.reset(); ctx.T.tick(p, false, 1); ctx.T.reset();
+      /* what was played before counts too (a position saved before this was kept counts as played up to there) */
+      var before = store.getPlayed(W.id); ctx.T.setPlayed(Math.min(p, before || p));
       ctx.moved(); ctx.paint();
       var box = $('resume'); box.querySelector('span').textContent = 'Carrying on from ' + mmss(p);
       box.hidden = false;
       var hide = setTimeout(function () { box.hidden = true; }, SHOW);
-      $('resumeNo').onclick = function () { clearTimeout(hide); box.hidden = true; store.clearPosition(W.id); ctx.jump(0); };
+      $('resumeNo').onclick = function () { clearTimeout(hide); box.hidden = true; store.clearPosition(W.id); ctx.T.setPlayed(0); ctx.jump(0); };
     }
     return { save: save, tick: tick, offer: offer };
   }

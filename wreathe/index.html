@@ -10,21 +10,23 @@
   <div class="brand">
     Wreathe
   </div>
-  <p class="tag">Gentle movement and breathing, one video at a time.</p>
 </div></header>
 <main>
   <section class="stats" id="stats" aria-label="Your progress"></section>
+  <section class="game" id="game" aria-label="Your level, today and this week"></section>
   <div class="list" id="list"></div>
+  <div class="kbhome" id="kbhome"></div>
 </main>
 <!--files:scripts-->
-<script src="assets/store.js"></script><script src="assets/points.js"></script><script src="assets/offline.js"></script><script src="assets/back.js"></script><script src="data/workouts.js"></script>
+<script src="assets/store.js"></script><script src="assets/points.js"></script><script src="assets/game.js"></script><script src="assets/offline.js"></script><script src="assets/back.js"></script><script src="assets/homegame.js"></script><script src="assets/shortcuts.js"></script><script src="data/workouts.js"></script>
 <!--/files:scripts-->
 <script>
   const S = WreatheStore.Store.completions(), sm = WreathePoints.summary(S);
   document.getElementById('stats').innerHTML =
     '<div class="stat"><b>' + sm.points + '</b><span>Points</span></div>' +
     '<div class="stat"><b>' + sm.workouts + '</b><span>Done</span></div>' +
-    '<div class="stat"><b>' + sm.streakDays + '</b><span>Day streak</span></div>';
+    '<div class="stat"><b>' + WreatheGame.weekDays(S, Date.now()).filter(d => d.done).length + '</b><span>Days this week</span></div>';
+  WreatheHomeGame.render(document.getElementById('game'), WreatheStore.Store, WORKOUTS);
   const done = {}; S.forEach(e => { done[e.workout] = (done[e.workout] || 0) + 1; });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let lastSec = null;
@@ -44,6 +46,7 @@
   ).join('');
   /* practices saved on this device (the download button on a practice) are marked: they work with no internet */
   { const b = WreatheBack.backLink(document, window); if (b) document.getElementById('backhere').appendChild(b); } // opened from another page: a Back button to it
+  WreatheShortcuts.attach(document.getElementById('kbhome'), 'home');
   WreatheOffline.register();
   WORKOUTS.filter(w => w.hosted).forEach(w => WreatheOffline.status(w.id).then(m => {
     const small = m && m.done && document.querySelector('.row[data-w="' + w.id + '"] small');
