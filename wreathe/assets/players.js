@@ -29,7 +29,7 @@
     doc = doc || document;
     var v = doc.createElement('video');
     v.controls = true; v.preload = 'metadata'; v.src = src.url;
-    v.setAttribute('playsinline', ''); v.setAttribute('controlslist', 'nofullscreen noremoteplayback');
+    v.setAttribute('playsinline', ''); v.setAttribute('controlslist', 'nofullscreen noremoteplayback nodownload');
     if (src.srt) {
       var t = doc.createElement('track');
       t.kind = 'captions'; t.srclang = 'en'; t.label = 'English';

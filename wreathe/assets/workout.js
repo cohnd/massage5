@@ -38,6 +38,7 @@
     '<button type="button" class="vbtn" id="btnSave" hidden></button>' +
     '<button type="button" class="vbtn" id="btnBreaks" aria-pressed="false" aria-expanded="false" aria-controls="brkPanel" aria-label="Short breaks" title="Short breaks">' + WreatheIcons.clock + '</button>' +
     '<button type="button" class="vbtn" id="btnWide" aria-pressed="false" aria-label="Bigger video" title="Bigger video (the card stays on screen)">' + WreatheIcons.wide + '</button>' +
+    '<button type="button" class="vbtn" id="btnVideo" aria-pressed="false" aria-label="Video only" title="Video only (V): the video fills the whole screen">' + WreatheIcons.only + '</button>' +
     '<button type="button" class="vbtn" id="btnFull" aria-label="Full screen" title="Full screen (the card stays on top of the video)">' + WreatheIcons.full + '</button>' +
     '<div class="brkbar" id="brkBar" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Time until the break"><span class="trk"><i id="brkBarFill"></i></span><b id="brkLeft"></b></div></div>' +
     '<div class="savemsg" id="saveMsg" role="status" hidden></div>' +
@@ -47,6 +48,7 @@
     '<label>Break <select id="brkLen"><option value="15">15 sec</option><option value="30">30 sec</option><option value="45">45 sec</option><option value="60">1 min</option></select></label>' +
     '<span class="brkhint">The video pauses between movements, with a 10 second countdown before and after.</span></div>' +
     '<div class="video"><div id="yt"></div>' +
+    '<button type="button" class="vbtn" id="btnText" aria-label="Show the text again" title="Show the text again (V)">' + WreatheIcons.text + '</button>' +
     '<div class="resume" id="resume" hidden><span></span><button type="button" id="resumeNo">Start over</button></div>' +
     '<div class="brkpill" id="brkPill" hidden></div>' +
     '<div class="brkfull" id="brkFull" hidden><div class="brkt" id="brkT"></div><div class="brkn" id="brkN"></div><button type="button" class="btn" id="brkSkip">Skip break</button></div>' +
@@ -139,16 +141,27 @@
      Where the browser cannot do that (iPhone), the card still fills the window. */
   var card = $('card');
   function setFull(on) {
+    if (!on) setVideoOnly(false);
     document.body.classList.toggle('full', on);
     card.classList.toggle('isfull', on);
     $('btnFull').setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
     if (on && card.requestFullscreen && !document.fullscreenElement) card.requestFullscreen().catch(function () {});
     if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
   }
+  /* Video only (inside full screen): the text, the bars and the buttons go, and the video fills the whole screen. The small button on the video, or V, brings them back. */
+  function setVideoOnly(on) {
+    if (on && !card.classList.contains('isfull')) return; // only inside full screen
+    card.classList.toggle('vonly', on);
+    $('btnVideo').setAttribute('aria-pressed', String(on));
+  }
+  $('btnVideo').onclick = function () { setVideoOnly(true); };
+  $('btnText').onclick = function () { setVideoOnly(false); };
   $('btnFull').onclick = function () { setFull(!card.classList.contains('isfull')); };
   document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && card.classList.contains('isfull')) setFull(false); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && card.classList.contains('isfull')) setFull(false);
+    if (e.key === 'Escape' && card.classList.contains('vonly')) setVideoOnly(false); // Escape: first the text comes back, then full screen ends
+    else if (e.key === 'Escape' && card.classList.contains('isfull')) setFull(false);
+    else if (/^[vV]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && card.classList.contains('isfull')) setVideoOnly(!card.classList.contains('vonly')); // V: video only on / off, in full screen (secret shortcut)
     else if (/^[qQ]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) location.href = './'; // Q: back to the main menu (secret shortcut)
     else if (/^[pP]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) togglePlay(); // P: play / pause (secret shortcut)
     else if (/^[fF]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) $('btnFull').click(); // F: full screen on / off (secret shortcut)

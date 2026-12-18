@@ -166,11 +166,12 @@ body.full .card.isfull .brkbar .trk{background:#fff3}
 body.full .card.isfull .brkbar b{color:#fff}
 [data-kind="Mobility"]{--kc:var(--k-taiji)}
 /* a submenu at the end of the home page */
-details.sub{margin:1.4rem 0 .4rem}
-details.sub>summary{display:flex;align-items:center;justify-content:space-between;gap:.8rem;cursor:pointer;list-style:none;padding:.8rem 1rem;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-weight:650;color:var(--accent)}
+details.sub{margin:2.6rem 0 .4rem}
+details.sub>summary{display:flex;align-items:center;justify-content:center;gap:.5rem;cursor:pointer;list-style:none;padding:.4rem;font-size:.82rem;font-weight:500;color:var(--muted);opacity:.75}
+details.sub>summary:hover,details.sub[open]>summary{opacity:1}
 details.sub>summary::-webkit-details-marker{display:none}
-details.sub>summary small{font-weight:500;color:var(--muted)}
-details.sub>summary::after{content:'\203A';font-size:1.4rem;line-height:1;transition:transform .15s}
+details.sub>summary small{font-weight:400}
+details.sub>summary::after{content:'\203A';font-size:1.1rem;line-height:1;transition:transform .15s}
 details.sub[open]>summary::after{transform:rotate(90deg)}
 details.sub[open]>summary{margin-bottom:.6rem}
 details.sub .row{margin-bottom:.6rem}
@@ -181,3 +182,9 @@ details.sub .row{margin-bottom:.6rem}
 .back.alt{font-size:.82rem;opacity:.8}
 #backhere:not(:empty){margin-bottom:.6rem}
 #btnSave[hidden]{display:none}
+/* Video only: inside full screen the video fills the whole screen; a small button on it brings the text back */
+#btnVideo,#btnText{display:none}
+body.full .card.isfull #btnVideo{display:grid}
+body.full .card.isfull.vonly .pct,body.full .card.isfull.vonly .body,body.full .card.isfull.vonly .nav,body.full .card.isfull.vonly .brkpanel,body.full .card.isfull.vonly .savemsg{display:none}
+body.full .card.isfull.vonly .video{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;margin:0}
+body.full .card.isfull.vonly #btnText{display:grid;position:absolute;top:.7rem;right:.7rem;z-index:6;width:2.4rem;height:2.4rem;background:#0b1512b3;color:#fff;border-color:#fff4}
